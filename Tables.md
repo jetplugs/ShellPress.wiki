@@ -4,7 +4,7 @@ Create new class which extends `shellpress\vX_X_X\src\Shared\AjaxListTable\AjaxL
 Your class needs to define method `setUp()`, because it's abstract.
 It will be called automaticly on each AJAX callback.
 
-```
+```php
 <?php
 
 use shellpress\v1_0_5\src\Shared\AjaxListTable\AjaxListTable;

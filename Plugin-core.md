@@ -57,11 +57,11 @@ class App extends ShellPress {
 
 protected static $sp;
 
-protected abstract function onInit(){}
+protected static function onInit(){}
 
-protected abstract function onActivation(){}
+protected static function onActivation(){}
 
-protected abstract function onDeactivation(){}
+protected static function onDeactivation(){}
 
 }
 ```

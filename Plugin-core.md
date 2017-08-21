@@ -29,7 +29,7 @@ use shellpress\v1_0_6\ShellPress;
 
 if( ! class_exists( 'shellpress\v1_0_6\ShellPress' ) ){
 
-    require_once( dirname( __DIR__ ) . '/lib/ShellPress/ShellPress.php' );
+    require_once( __DIR__ . '/lib/ShellPress/ShellPress.php' );
 
 }
 

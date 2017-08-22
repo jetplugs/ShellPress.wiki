@@ -4,6 +4,6 @@ At this point you need to know how to create empty plugin for Wordpress.
 
 If not, read official [Wordpress plugin development handbook](https://developer.wordpress.org/plugins/the-basics/)
 
-You **need** to have some basic knowledge, because ShellPress provides you `the way of writing plugin`, not `generating plugin for you`.
+You **need** to have some basic knowledge, because ShellPress provides you `the way of writing plugin`, not the `plugin generator`.
 
-Next step: [Core](https://github.com/dualjack/ShellPress/wiki/Core-creation)
+Next step: [Core creation](https://github.com/dualjack/ShellPress/wiki/Core-creation)

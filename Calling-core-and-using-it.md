@@ -16,3 +16,28 @@ if( ! class_exists( 'shellpress\v1_0_6\ShellPress' ) ){
 
 Bakery\Pizza\App::initShellPress( __FILE__, 'pizza', '1.0.0' );
 ```
+
+You will not believe me, but that's all!
+
+Now it's time for some cool stuff. As you noticed, our core class `App` is static. This means we can use it everywhere in our project.
+
+Let's say we are deep in file structure and want to prefix some string. The only thing we need to do is to call our full class name and use methods we like.
+
+Example:
+
+```php
+<?php
+namespace Bakery\Pizza\SomeFolderName;
+
+use Bakery\Pizza\App;
+
+class Peperoni {
+
+    public function __construct() {
+         
+        $myNiceString = App::getPrefix( '_flour' );    //    It will produce string: pizza_flour
+
+    }
+
+}
+```

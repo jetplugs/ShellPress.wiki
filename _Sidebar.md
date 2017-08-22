@@ -1,5 +1,4 @@
 # Documentation
-
-## How to start
+- (a)[How to start]
 
  

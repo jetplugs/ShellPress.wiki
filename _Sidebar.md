@@ -1,4 +1,4 @@
 # Documentation
-- (a)[How to start]
+- [Plugin core](http://aa)
 
  

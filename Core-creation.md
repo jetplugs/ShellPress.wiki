@@ -13,6 +13,8 @@ This guide is written for current `v1_0_6` ( 08.2017 ) version. It should work w
 <?php
 namespace Bakery\Pizza
 
+
+
 class App extends ShellPress {
 
 }

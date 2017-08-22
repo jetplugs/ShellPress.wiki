@@ -69,3 +69,5 @@ class App extends ShellPress {
 
 }
 ```
+
+Next step: [Calling core and using it](https://github.com/dualjack/ShellPress/wiki/Calling-core-and-using-it)

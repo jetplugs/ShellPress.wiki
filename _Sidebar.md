@@ -2,7 +2,7 @@
 * [Quick start](https://github.com/dualjack/ShellPress/wiki/Quick-start)
   * [Core creation](https://github.com/dualjack/ShellPress/wiki/Core-creation)
   * [Calling core and using it](https://github.com/dualjack/ShellPress/wiki/Calling-core-and-using-it)
-* [Components]()    
+* [Methods and Components]()    
     * [Options](https://github.com/dualjack/ShellPress/wiki/Components)
     * [Autoloader](https://github.com/dualjack/ShellPress/wiki/Components)
     * [Logger](https://github.com/dualjack/ShellPress/wiki/Components)

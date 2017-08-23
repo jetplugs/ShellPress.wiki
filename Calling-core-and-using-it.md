@@ -10,11 +10,19 @@ To initialize core, we need to call `initShellPress()` method of our class. Reme
 <?php
 //    pizza.php
 
-if( ! class_exists( 'shellpress\v1_0_6\ShellPress' ) ){
-    require( 'path_to_library/ShellPress.php' );
+//  ( . . . )
+
+//  We don't have autoloading yet!
+
+if( ! class_exists( 'Bakery\Pizza\App' ) ){
+
+    require_once( __DIR__ . '/App.php' );
+
+    myname\pluginname\src\App::initShellPress( __FILE__, 'pluginname', '1.0.0' );
+
 }
 
-Bakery\Pizza\App::initShellPress( __FILE__, 'pizza', '1.0.0' );
+//  ( . . . )
 ```
 
 You will not believe me, but that's all!

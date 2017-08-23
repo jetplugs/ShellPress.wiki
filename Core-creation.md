@@ -1,5 +1,3 @@
-# Starting new plugin
-
 To start writing plugin the ShellPress way, you need to create new class which extends ShellPress.
 Remember to use PSR-4 [namespacing](http://www.php-fig.org/psr/psr-4/) correctly.
 

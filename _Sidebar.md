@@ -4,7 +4,7 @@
   * [Calling core and using it](https://github.com/dualjack/ShellPress/wiki/Calling-core-and-using-it)
 * [Components]()    
     * [Options](https://github.com/dualjack/ShellPress/wiki/Components)
-    * [Autloader](https://github.com/dualjack/ShellPress/wiki/Components)
+    * [Autoloader](https://github.com/dualjack/ShellPress/wiki/Components)
     * [Logger](https://github.com/dualjack/ShellPress/wiki/Components)
 
  

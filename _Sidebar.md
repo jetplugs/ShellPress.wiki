@@ -7,6 +7,6 @@
     * [Autoloader](https://github.com/dualjack/ShellPress/wiki/Components)
     * [Logger](https://github.com/dualjack/ShellPress/wiki/Components)
 * [Admin Page Framework]()
-* [Ajax ListTables]()
+* [Ajax ListTable](https://github.com/dualjack/ShellPress/wiki/Ajax-ListTable)
 
  

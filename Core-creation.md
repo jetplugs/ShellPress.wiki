@@ -26,9 +26,9 @@ We don't have autoloading, so we should also load file with ShellPress class.
 <?php
 namespace Bakery\Pizza
 
-use shellpress\v1_0_6\ShellPress;
+use shellpress\v1_0_7\ShellPress;
 
-if( ! class_exists( 'shellpress\v1_0_6\ShellPress' ) ){
+if( ! class_exists( 'shellpress\v1_0_7\ShellPress' ) ){
 
     require_once( __DIR__ . '/lib/ShellPress/ShellPress.php' );
 
@@ -47,9 +47,9 @@ Perfect! The last thing here is overriding methods and `$sp` property.
 <?php
 namespace Bakery\Pizza
 
-use shellpress\v1_0_6\ShellPress;
+use shellpress\v1_0_7\ShellPress;
 
-if( ! class_exists( 'shellpress\v1_0_6\ShellPress' ) ){
+if( ! class_exists( 'shellpress\v1_0_7\ShellPress' ) ){
 
     require_once( dirname( __DIR__ ) . '/lib/ShellPress/ShellPress.php' );
 

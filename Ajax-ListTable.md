@@ -265,3 +265,86 @@ public function _f_defineBarActions( $barActions ) {
 
 }
 ```
+
+---
+### items_`<slug>`
+
+This filter defines items returned at certain conditions in table.
+
+These are arguments passed in filte rmethod.
+
+- `array    $items`
+- `int      $itemsPerPage`
+- `int      $paged`
+- `string   $search`
+- `string   $order`
+- `string   $orderBy`
+- `string   $view`
+
+It should return:
+
+- `array    $items`
+
+
+Example of filter method:
+
+```php
+/**
+ * Load items and sets total num.
+ *
+ * @param WP_Post[] $items
+ * @param int $itemsPerPage
+ * @param int $paged
+ * @param string $search
+ * @param string $order
+ * @param string $orderBy
+ * @param string $view
+ *
+ * @return array
+ */
+public function loadItems( $items, $itemsPerPage, $paged, $search, $order, $orderBy, $view ) {
+
+    //  Defining post status by $view
+
+    switch( $view ){
+
+        case 'subscribed':
+            $postStatus = 'publish';
+            break;
+
+        case 'unsubscribed':
+            $postStatus = 'private';
+            break;
+
+        case 'trash':
+            $postStatus = 'trash';
+            break;
+
+        default:
+            $postStatus = array( 'any', 'trash' );
+            break;
+
+    }
+
+    //  Query
+
+    $queryArgs = array(
+        'post_type'         =>  'subscriber',
+        'post_status'       =>  $postStatus,
+        's'                 =>  $search,
+        'posts_per_page'    =>  $itemsPerPage,
+        'paged'             =>  $paged,
+        'order'             =>  $order,
+        'orderby'           =>  $orderBy
+    );
+
+    $query = new WP_Query( $queryArgs );
+
+    $this->setTotalItems( $query->found_posts );
+
+    $items = $query->posts;
+
+    return $items;
+
+}
+```

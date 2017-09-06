@@ -2,7 +2,7 @@ I decided to bundle wonderful Wordpress Admin Page Framework.
 
 You can contribute to it here: https://github.com/michaeluno/admin-page-framework
 
-It's whole to learn, so go ahead and read documentation: http://admin-page-framework.michaeluno.jp/en/v3/package-AdminPageFramework.html
+It's whole framework to learn, so go ahead and read documentation: http://admin-page-framework.michaeluno.jp/en/v3/package-AdminPageFramework.html
 
 I have been using it for a while in some of my projects, so generating new zip pack everytime was not an option.
 

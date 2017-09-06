@@ -49,6 +49,8 @@ Column header arguments:
 
 Example of filter method:
 
+![](https://imgur.com/OUnd2Pz.png)
+
 ```php
 /**
  * Define columns headers.
@@ -93,6 +95,54 @@ public function defineHeaders( $headers ) {
     );
 
     return $headers;
+
+}
+```
+
+---
+### views_`<slug>`
+
+`$views` is an array of keyed strings which represent clickable labels.
+
+Example of filter method:
+
+![](https://imgur.com/aKoelqU.png)
+
+```php
+/**
+ * Define list of views.
+ *
+ * @param array $views
+ *
+ * @return array
+ */
+public function defineViews( $views ) {
+
+    //  Counting shit
+
+    $countObj = wp_count_posts( 'subscriber' );
+
+    $countAll = (int) array_sum( array(
+        $countObj->publish,
+        $countObj->future,
+        $countObj->draft,
+        $countObj->private,
+        $countObj->pending,
+        $countObj->trash,
+    ) );
+
+    $countSubscribed    = (int) $countObj->publish;
+    $countUnsubscribed  = (int) $countObj->private;
+    $countTrash         = (int) $countObj->trash;
+
+    // Defining views
+
+    $views['default']       = sprintf( '%1$s <span class="count">(%2$s)</span>', __( 'All' ), $countAll );
+    $views['subscribed']    = sprintf( '%1$s <span class="count">(%2$s)</span>', __( 'Subscribed' ), $countSubscribed );
+    $views['unsubscribed']  = sprintf( '%1$s <span class="count">(%2$s)</span>', __( 'Unsubscribed' ), $countUnsubscribed );
+    $views['trash']         = sprintf( '%1$s <span class="count">(%2$s)</span>', __( 'Trash' ), $countTrash );
+
+    return $views;
 
 }
 ```

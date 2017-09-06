@@ -146,3 +146,122 @@ public function defineViews( $views ) {
 
 }
 ```
+
+---
+### bar_actions_`<slug>`
+
+`$barActions` is an array of keyed arrays which are action groups.
+Each group then contain array of keyed components.
+
+**Remember: Each key must be unique.**
+
+Component arguments:
+
+|   Name of argument    |   Type            |   Description                             |
+|-----------------------|-------------------|-------------------------------------------|
+|   type                |   string          |   `select` or `submit`                    |
+|   default             |   string          |   Only used if type is set to `select`.   |
+|   temp                |   boolean         |   Define if action should be passed once. |
+|   select              |   array           |   See below ->                            |
+|   data                |   mixed           |   Only used if type is set to `submit`    |
+|   attributes          |   array           |   Array of attribute values keyed with attribute tag. |
+|   title               |   string          |   Title of button.                        |
+
+Select option arguments:
+
+|   Name of argument    |   Type            |   Description                             |
+|-----------------------|-------------------|-------------------------------------------|
+|   data                |   mixed           |   Sent when this option is choosen.       |
+|   title               |   string          |   Title of option.                        |
+
+
+Example of filter method:
+
+![](https://imgur.com/bHnjOgW.png)
+
+```php
+/**
+ * Define list of bar actions.
+ *
+ * @param array $barActions
+ *
+ * @return array
+ *
+ */
+public function _f_defineBarActions( $barActions ) {
+
+    $barActions = array(
+        'mainBulkActions'       =>  array(
+            'selectAction'          =>  array(
+                'type'                  =>  'select',
+                'default'               =>  '-1',
+                'temp'                  =>  true,
+                'select'                =>  array(
+                    '-1'                    =>  array(
+                        'title'                 =>  __( "Bulk actions", 'mailboo' ),
+                        'data'                  =>  ''
+                    ),
+                    'delete'                =>  array(
+                        'title'                 =>  __( "Delete", 'mailboo' ),
+                        'data'                  =>  'hi'
+                    ),
+                    'trash'                 =>  array(
+                        'title'                 =>  __( "Move to trash", 'mailboo' ),
+                    )
+                )
+            ),
+            'submit'                =>  array(
+                'type'                  =>  'submit',
+                'attributes'            =>  array(
+                    'class'                 =>  'button'
+                ),
+                'title'                 =>  __( "Apply", 'mailboo' )
+            )
+        ),
+        'bulkMoveTo'            =>  array(
+            'moveToList2'           =>  array(
+                'type'                  =>  'select',
+                'select'                =>  array(
+                    'wpUsers'               =>  array(
+                        'title'                 =>  __( "From", 'mailboo' ),
+                        'data'                  =>  array(
+                            'listId'                =>  '14'
+                        )
+                    )
+                )
+            ),
+            'moveToList'        =>  array(
+                'type'              =>  'select',
+                'select'            =>  array(
+                    'wpUsers'           =>  array(
+                        'title'             =>  __( "To", 'mailboo' ),
+                        'data'              =>  array(
+                            'listId'            =>  '14'
+                        )
+                    )
+                )
+            ),
+            'submitMoveToList'  =>  array(
+                'type'              =>  'submit',
+                'attributes'        =>  array(
+                    'class'             =>  'button'
+                ),
+                'title'             =>  __( "Move", 'mailboo' )
+            )
+        ),
+        'singleButtonGroup'     =>  array(
+            'singleButton'          =>  array(
+                'type'                  =>  'submit',
+                'attributes'            =>  array(
+                    'class'                 =>  'button'
+                ),
+                'data'                  =>  'lol',
+                'title'                 =>  __( "Clear cache", 'mailboo' )
+            )
+        ),
+    );
+
+    return $barActions;
+
+}
+```

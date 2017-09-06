@@ -35,9 +35,64 @@ All filter tags are built with table's `slug` ( defined in class constructor ).
 If you declare your filters inside class, you can easly get it with method `getSlug()`.
 
 ---
-**headers_`slug`**
+### headers_`<slug>`
 
-|               |                   |
-|---------------|-------------------|
-|   return      |   array $headers  |
-|   param       |   array $headers  |
+`$headers` is an array of arrays with key names.
+Column header arguments:
+
+|   Name of argument    |   Type            |   Description                             |
+|-----------------------|-------------------|-------------------------------------------|
+|   isSortable          |   boolean         |   Enable sorting of column?               |
+|   realColumnName      |   string          |   You can use it in further query.        |
+|   title               |   string          |   Title of column.                        |
+|   isHidden            |   boolean         |   Hide column?                            |
+
+Example of filter method:
+
+```php
+/**
+ * Define columns headers.
+ *
+ * @param array $headers
+ *
+ * @return array
+ */
+public function defineHeaders( $headers ) {
+
+    $headers = array(
+        'cb'                =>  array(
+
+        ),
+        'email'             =>  array(
+            'isSortable'        =>  true,
+            'realColumnName'    =>  'title',
+            'title'             =>  "E-mail"
+        ),
+        'id'                =>  array(
+            'isHidden'          =>  true,
+            'isSortable'        =>  true,
+            'realColumnName'    =>  'term_id'
+        ),
+        'lists'             =>  array(
+            'title'             =>  __( "Lists", 'mailboo' )
+        ),
+        'status'            =>  array(
+            'title'             =>  __( "Status", 'mailboo' )
+        ),
+        'createdOn'         =>  array(
+            'isSortable'        =>  true,
+            'realColumnName'    =>  'date',
+            'title'             =>  __( "Created on", 'mailboo' ),
+        ),
+        'lastOpen'          =>  array(
+            'title'             =>  __( "Last open", 'mailboo' )
+        ),
+        'statistics'        =>  array(
+            'title'             =>  __( "Statistics", 'mailboo' )
+        )
+    );
+
+    return $headers;
+
+}
+```

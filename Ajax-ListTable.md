@@ -271,7 +271,7 @@ public function _f_defineBarActions( $barActions ) {
 
 This filter defines items returned at certain conditions in table.
 
-These are arguments passed in filte rmethod.
+These are arguments passed in filter rmethod.
 
 - `array    $items`
 - `int      $itemsPerPage`
@@ -345,6 +345,78 @@ public function loadItems( $items, $itemsPerPage, $paged, $search, $order, $orde
     $items = $query->posts;
 
     return $items;
+
+}
+```
+
+---
+### cell_`<slug>`_`<cell_id>`
+
+Controls display of specific cells.
+
+These are arguments passed in filter rmethod.
+
+- `string   $html`
+- `mixed    $item`
+
+It should return:
+
+- `string   $html`
+
+Example of cell which displays row checkbox.:
+
+![](https://imgur.com/3wuB2TT.png)
+
+```php
+/**
+ * Sets output of cell `cb`.
+ *
+ * @param string $html
+ * @param WP_Post $item
+ *
+ * @return string
+ */
+public function cellCb( $html, $item ) {
+
+    $html = $this->generateRowCheckbox( $item->ID );
+
+    return $html;
+
+}
+```
+
+# Actions
+
+All action tags are built with table's `slug` ( defined in class constructor ).
+If you declare your actions inside class, you can easly get it with method `getSlug()`.
+
+
+---
+### action_`<slug>`_`<action_id>`
+
+This action is called for every table action passed in request.
+It's called before table display, so you can use them to manipulate your data, etc.
+
+These are arguments passed in action rmethod.
+
+- `array    $data`
+- `array    $selectedItems`
+
+
+```php
+/**
+ * Row action: delete
+ *
+ * @param array $data
+ * @param array $selectedItems
+ */
+public function deleteItem( $data, $selectedItems ) {
+
+    //  DO SOMETHING HERE
+    
+    //  ...
+
+    $this->addNotice( "Got it!", 'notice-success' );
 
 }
 ```

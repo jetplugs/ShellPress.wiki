@@ -160,7 +160,6 @@ Component arguments:
 |   Name of argument    |   Type            |   Description                             |
 |-----------------------|-------------------|-------------------------------------------|
 |   type                |   string          |   `select` or `submit`                    |
-|   default             |   string          |   Only used if type is set to `select`.   |
 |   temp                |   boolean         |   Define if action should be passed once. |
 |   select              |   array           |   See below ->                            |
 |   data                |   mixed           |   Only used if type is set to `submit`    |
@@ -405,8 +404,6 @@ These are arguments passed in action rmethod.
 
 ```php
 /**
- * Row action: delete
- *
  * @param array $data
  * @param array $selectedItems
  */
@@ -415,6 +412,40 @@ public function deleteItem( $data, $selectedItems ) {
     //  DO SOMETHING HERE
     
     //  ...
+
+    $this->addNotice( "Got it!", 'notice-success' );
+
+}
+```
+
+---
+### actions_`<slug>`
+
+This action is called once and passes whole array of actions data.
+It's called before table display, so you can use them to manipulate your data, etc.
+
+You have to find out which action you want to process.
+
+These are arguments passed in action rmethod.
+
+- `array    $currentActions`
+- `array    $selectedItems`
+
+
+```php
+/**
+ * @param array $currentActions
+ * @param array $selectedItems
+ */
+public function moveToList( $currentActions, $selectedItems ) {
+
+    if( isset( $currentActions['funkyShit'] ) ){
+    
+        //  DO SOMETHING HERE
+            
+        //  ...
+    
+    }
 
     $this->addNotice( "Got it!", 'notice-success' );
 

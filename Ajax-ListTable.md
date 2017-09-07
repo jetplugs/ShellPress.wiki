@@ -150,6 +150,15 @@ public function defineViews( $views ) {
 ---
 ### bar_actions_`<slug>`
 
+These are arguments passed in filter rmethod.
+
+- `array    $barActions`
+- `string   $currentView`
+
+It should return:
+
+- `array   $barActions`
+
 `$barActions` is an array of keyed arrays which are action groups.
 Each group then contain array of keyed components.
 

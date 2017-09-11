@@ -288,6 +288,7 @@ These are arguments passed in filter rmethod.
 - `string   $order`
 - `string   $orderBy`
 - `string   $view`
+- `array    $actions`
 
 It should return:
 
@@ -307,10 +308,11 @@ Example of filter method:
  * @param string $order
  * @param string $orderBy
  * @param string $view
+ * @param array $actions
  *
  * @return array
  */
-public function loadItems( $items, $itemsPerPage, $paged, $search, $order, $orderBy, $view ) {
+public function loadItems( $items, $itemsPerPage, $paged, $search, $order, $orderBy, $view, $actions ) {
 
     //  Defining post status by $view
 
@@ -397,35 +399,6 @@ public function cellCb( $html, $item ) {
 
 All action tags are built with table's `slug` ( defined in class constructor ).
 If you declare your actions inside class, you can easly get it with method `getSlug()`.
-
-
----
-### action_`<slug>`_`<action_id>`
-
-This action is called for every table action passed in request.
-It's called before table display, so you can use them to manipulate your data, etc.
-
-These are arguments passed in action rmethod.
-
-- `array    $data`
-- `array    $selectedItems`
-
-
-```php
-/**
- * @param array $data
- * @param array $selectedItems
- */
-public function deleteItem( $data, $selectedItems ) {
-
-    //  DO SOMETHING HERE
-    
-    //  ...
-
-    $this->addNotice( "Got it!", 'notice-success' );
-
-}
-```
 
 ---
 ### actions_`<slug>`

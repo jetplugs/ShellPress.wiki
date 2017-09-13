@@ -29,6 +29,47 @@ $listTable = new ListTable_SubscribersAjax( 'my_fancy_table );
 echo $listTable->getDisplayRoot();
 ```
 
+# Methods
+
+### getDisplayRoot()
+
+Gets whole string of HTML and javascript hookup. You should echo it in place you want your table to display.
+
+Returns:
+- `string $html`
+
+### generateRowCheckbox( $data )
+
+Gets HTML of checkbox. This is perfect for content of cell `cb`.
+Data passed in parameter is then returned in ajax request, when row is selected.
+
+Parameters:
+- `mixed $data`
+
+Returns:
+- `string $html`
+
+### generateRowActions( $actions, $alwaysVisible = false )
+
+Gets HTML of clickable links, called row actions.
+
+Parameters:
+- `array $actions`
+- `bool $alwaysVisible`
+
+Returns:
+- `string $html`
+
+`$actions` is an array of arrays with key names.
+
+|   Name of argument    |   Type            |   Description                                     |
+|-----------------------|-------------------|---------------------------------------------------|
+|   title               |   string          |   Title of link                                   |
+|   url                 |   string          |   We will need that if this link is redirecting.  |
+|   ajax                |   boolean         |   Catch it and use as action?                     |
+|   data                |   mixed           |   Anything that will be passed with action.       |
+|   temp                |   boolean         |   Clear action after call?                        |
+
 # Filters
 
 All filter tags are built with table's `slug` ( defined in class constructor ).

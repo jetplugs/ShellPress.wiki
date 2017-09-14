@@ -222,6 +222,7 @@ Select option arguments:
 |-----------------------|-------------------|-------------------------------------------|
 |   data                |   mixed           |   Sent when this option is choosen.       |
 |   title               |   string          |   Title of option.                        |
+|   attributes          |   array           |   Array of attribute values keyed with attribute tag. |
 
 
 Example of filter method:

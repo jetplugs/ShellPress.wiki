@@ -9,4 +9,4 @@ I have been using it for a while in some of my projects, so generating new zip p
 You can find a bundled version of APF in `ShellPress/lib/AdminPageFramework`.
 To use it, just require `admin-page-framework.php`.
 
-All APF specyfic classes are prefixed with `SP_v1_0_7_`, which stands for ShellPress_vX_X_X_.
+All APF specyfic classes are prefixed with `SP_v1_0_8_`, which stands for ShellPress_vX_X_X_.

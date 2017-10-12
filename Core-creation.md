@@ -39,9 +39,7 @@ class App extends ShellPress {
 }
 ```
 
-Perfect! The last thing here is overriding methods and `$sp` property.
-
-**The `$sp` property is very important. You have to override it.**
+Perfect! The last thing here is overriding abstract methods.
 
 ```php
 <?php
@@ -57,15 +55,11 @@ if( ! class_exists( 'shellpress\v1_0_8\ShellPress' ) ){
 
 class App extends ShellPress {
     
-    protected static $sp;    //    <--- REMEMBER !!!
-    
-    public static function onSetUp() {}
-    
-    public static function onInit() {}
-    
-    public static function onActivation() {}
-    
-    public static function onDeactivation() {}
+    public abstract function _a_onSetUp();
+
+    public abstract function _a_onActivation();
+
+    public abstract function _a_onDeactivation();
 
 }
 ```
